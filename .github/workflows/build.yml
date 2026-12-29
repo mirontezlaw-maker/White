@@ -8,8 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+
+      - name: Download missing modules
+        run: |
+          git clone --depth 1 https://github.com temp_extera
+          rm -rf TMessagesProj_Modules
+          cp -r temp_extera/TMessagesProj_Modules ./TMessagesProj_Modules || true
+          rm -rf temp_extera
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -28,3 +33,4 @@ jobs:
         with:
           name: White-gram-APK
           path: TMessagesProj_App/build/outputs/apk/**/*.apk
+
