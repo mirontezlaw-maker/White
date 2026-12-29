@@ -11,9 +11,10 @@ jobs:
 
       - name: Download missing modules
         run: |
-          git clone --depth 1 https://github.com temp_extera
+          REPO="https://github.com""/exteraSquad/exteraGram.git"
+          git clone --depth 1 --recurse-submodules "$REPO" temp_extera
           rm -rf TMessagesProj_Modules
-          cp -r temp_extera/TMessagesProj_Modules ./TMessagesProj_Modules || true
+          cp -r temp_extera/TMessagesProj_Modules ./TMessagesProj_Modules
           rm -rf temp_extera
 
       - name: Set up JDK 17
@@ -33,4 +34,3 @@ jobs:
         with:
           name: White-gram-APK
           path: TMessagesProj_App/build/outputs/apk/**/*.apk
-
